@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twinscan"
+version = "0.1.0"
+description = "Find and remove duplicate files in a folder tree"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "rich",
+    "send2trash",
+]
+
+[project.scripts]
+twinscan = "twinscan.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
