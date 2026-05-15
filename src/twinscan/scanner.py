@@ -70,6 +70,11 @@ def scan(
             # Permission denied or file disappeared between walk and stat
             continue
 
+        # Skip empty files — they all share the same SHA-256 hash but are
+        # not meaningful duplicates (an empty timesheet ≠ an empty __init__.py)
+        if size == 0:
+            continue
+
         size_map[size].append(entry)
         count += 1
         if progress_cb:

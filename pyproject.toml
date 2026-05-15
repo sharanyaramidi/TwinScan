@@ -15,6 +15,7 @@ dependencies = [
 
 [project.scripts]
 twinscan = "twinscan.main:main"
+zeroscan = "twinscan.zero_scan:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
